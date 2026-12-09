@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CyberSnake '99 — Old School Code for a New School World</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="desk">
+    <header class="site-banner">
+      <img src="./fire.gif" class="banner-icon" alt="" aria-hidden="true">
+      <div class="banner-center">
+        <h1 class="banner-wordmark">CyberSnake <span class="banner-fun">'99</span></h1>
+        <div class="banner-tag">&#9733; OLD SCHOOL CODE FOR A NEW SCHOOL WORLD &#9733;</div>
+      </div>
+      <img src="./under-construction.gif" class="banner-icon" alt="" aria-hidden="true">
+    </header>
+
+    <div class="panel-top">
+      <marquee direction="right" scrollamount="5"><span class="marquee-text">GW-BASIC // GOTO // GOSUB // SOUND // 40 COLUMNS OF PURE BASIC // NO FRAMEWORKS WERE HARMED IN THE MAKING OF THIS GAME //</span></marquee>
+    </div>
+
+    <section class="monitor-stage" aria-label="Vintage CRT Computer Monitor">
+      <div id="crt-monitor" class="crt-monitor">
+        <div class="monitor-top-trim">
+          <span class="monitor-model">TOMMI.FUN &bull; CS-99 COLOR DISPLAY</span>
+          <span class="monitor-spec">VGA 40&times;25 TEXT MODE</span>
+        </div>
+
+        <div class="monitor-bezel">
+          <div id="crt-screen-frame" class="crt-screen-frame" data-crt="on" data-state="idle">
+            <canvas
+              id="dos-canvas"
+              width="640"
+              height="400"
+              tabindex="0"
+              aria-label="CyberSnake '99 DOS game screen. Click to focus keyboard controls."
+            ></canvas>
+
+            <div id="screen-overlay" class="screen-overlay" role="region" aria-label="Game start screen">
+              <div class="overlay-card">
+                <p class="overlay-kicker">GW-BASIC 40-COLUMN RUNTIME</p>
+                <h2 id="overlay-title">CYBERSNAKE '99</h2>
+                <p id="overlay-message">
+                  Old school code for a new school world. Power on the CRT to boot real GW-BASIC and play SNAKE.BAS.
+                </p>
+                <button id="overlay-play-btn" class="dos-cta-btn" type="button">
+                  Boot &amp; Play
+                </button>
+              </div>
+            </div>
+
+            <div class="crt-scanlines" aria-hidden="true"></div>
+            <div class="crt-glass" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="monitor-chin">
+          <div class="chin-left">
+            <div class="power-group">
+              <span
+                id="power-led"
+                class="power-led"
+                data-state="idle"
+                aria-hidden="true"
+              ></span>
+              <span class="power-label">PWR</span>
+            </div>
+
+            <div class="status-readout">
+              <span id="status-text" class="status-text" aria-live="polite">
+                Standby &mdash; ready to boot
+              </span>
+              <span id="focus-indicator" class="focus-indicator">
+                Screen unfocused
+              </span>
+            </div>
+          </div>
+
+          <div class="chin-controls" role="toolbar" aria-label="Monitor and game controls">
+            <button id="btn-play" class="hw-btn hw-btn-primary" type="button">
+              Play
+            </button>
+            <button id="btn-restart" class="hw-btn" type="button" disabled>
+              Restart
+            </button>
+            <button id="btn-sound" class="hw-btn" type="button" aria-pressed="true">
+              Sound: On
+            </button>
+            <button id="btn-crt" class="hw-btn" type="button" aria-pressed="true">
+              CRT: On
+            </button>
+            <button id="btn-fullscreen" class="hw-btn" type="button" aria-pressed="false">
+              Fullscreen
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="monitor-stand" aria-hidden="true">
+        <div class="stand-neck"></div>
+        <div class="stand-base"></div>
+      </div>
+
+      <section id="mobile-controls" class="mobile-controls" aria-label="Touch game controls">
+        <div class="dpad" role="group" aria-label="Directional pad">
+          <button class="pad-btn pad-up" type="button" data-key="ArrowUp" aria-label="Move Up">
+            &#9650;
+          </button>
+          <button class="pad-btn pad-left" type="button" data-key="ArrowLeft" aria-label="Move Left">
+            &#9664;
+          </button>
+          <button class="pad-btn pad-down" type="button" data-key="ArrowDown" aria-label="Move Down">
+            &#9660;
+          </button>
+          <button class="pad-btn pad-right" type="button" data-key="ArrowRight" aria-label="Move Right">
+            &#9654;
+          </button>
+        </div>
+
+        <div class="action-pad" role="group" aria-label="Game action keys">
+          <button class="action-btn" type="button" data-key="KeyY" aria-label="Yes, play again">
+            Y
+          </button>
+          <button class="action-btn" type="button" data-key="KeyN" aria-label="No, quit after game over">
+            N
+          </button>
+          <button class="action-btn action-quit" type="button" data-key="KeyQ" aria-label="Quit to GW-BASIC">
+            Q
+          </button>
+        </div>
+      </section>
+    </section>
+
+    <section class="desk-notes" aria-label="Keyboard controls and retro challenge notes">
+      <article class="note-card">
+        <h2>Keyboard Controls</h2>
+        <ul class="key-list">
+          <li><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or <kbd>&uarr;</kbd> <kbd>&darr;</kbd> <kbd>&larr;</kbd> <kbd>&rarr;</kbd> &mdash; Steer Mr. Slithers</li>
+          <li><kbd>Q</kbd> or <kbd>Esc</kbd> &mdash; Quit to the GW-BASIC <code>Ok</code> prompt</li>
+          <li><kbd>Y</kbd> / <kbd>N</kbd> &mdash; Play again or exit on Game Over</li>
+          <li>Click the CRT screen anytime to capture keyboard focus</li>
+        </ul>
+      </article>
+
+      <article class="note-card">
+        <h2>About This Build</h2>
+        <p>
+          Written in real line-numbered BASIC for <strong>Dez Blanchfield&rsquo;s</strong> retro coding challenge &mdash; just good old <code>GOTO</code>, <code>GOSUB</code>, and <code>SOUND</code>, because not everything needs a framework.
+        </p>
+        <p>
+          Under the glass, <code>emulators@8.5.3</code> (DOSBox WebAssembly) boots MIT-licensed <code>GWBASICA.EXE</code> and runs the exact, unmodified <code>SNAKE.BAS</code> file in true 40-column DOS text mode.
+        </p>
+      </article>
+    </section>
+
+    <section class="source-section" aria-label="Original BASIC source code">
+      <details id="source-viewer" class="source-viewer">
+        <summary class="source-summary">
+          <span class="summary-title">Behind the Screen: The Original BASIC Code</span>
+          <span class="summary-meta">SNAKE.BAS &bull; 151 lines</span>
+        </summary>
+
+        <div class="source-body">
+          <div class="source-toolbar">
+            <p class="source-note">
+              This exact unmodified <code>SNAKE.BAS</code> file executes live in the browser runtime above.
+            </p>
+            <div class="source-actions">
+              <button id="btn-copy-source" class="hw-btn" type="button">
+                Copy Code
+              </button>
+              <button id="btn-download-source" class="hw-btn" type="button">
+                Download SNAKE.BAS
+              </button>
+            </div>
+          </div>
+
+          <div class="source-code-wrap">
+            <pre class="source-pre"><code id="source-code" class="source-code">Expand to load SNAKE.BAS...</code></pre>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <footer class="panel-bottom site-footer">
+      <div class="footer-inner">
+        <div>Optimized for Netscape Navigator, CRT monitors, and pure dial-up patience.<br>
+          <span class="footer-sub">(Powered by real GW-BASIC. Please feed the snake!)</span>
+        </div>
+        <div class="btn88-row" aria-label="Classic 88 by 31 buttons">
+          <a class="btn88 btn88-navy" href="https://tommi.fun/"><b>TOMMI.FUN</b><span>CYBER PORTFOLIO '99</span></a>
+          <span class="btn88 btn88-black"><b>GW-BASIC</b><span>INSIDE</span></span>
+          <span class="btn88 btn88-silver"><b>BEST VIEWED</b><span>AT 640x400</span></span>
+          <span class="btn88 btn88-white"><b>MADE WITH</b><span>NOTEPAD</span></span>
+          <span class="btn88 btn88-red"><b>Y2K</b><span>COMPLIANT &#10003;</span></span>
+          <span class="btn88 btn88-purple"><b>SNAKE</b><span>EST. 1999</span></span>
+        </div>
+        <div class="webring-line">
+          This site is part of the <span class="webring-name">CYBER SURFERS WEBRING</span><br>
+          <a href="https://tommi.fun/machine-room/">&lt;&lt; Prev</a> | <a href="https://tommi.fun/defraggle/">Random</a> | <a href="https://tommi.fun/away">Next &gt;&gt;</a>
+        </div>
+        <div class="footer-credit">Starfield tile: classic GeoCities-era background (author unknown), via the GeoCities Gallery restoration &mdash; the same tile tommi.fun uses. Banner GIFs from tommi.fun.</div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="./vendor/emulators/emulators.js"></script>
+  <script src="./runtime.js"></script>
+  <script src="./source-viewer.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1190 @@
+:root {
+  /* Authentic www.tommi.fun "Cyber Portfolio '99" palette */
+  --bg-space: #000033;
+  --bg-container: #001144;
+  --bg-main: #000022;
+  --bg-panel: #220044;
+  --bg-box: #001a44;
+  --bg-box-header: #330000;
+  --border-outer: #cccccc;
+
+  --text-main: #00ff99;
+  --retro-yellow: #ffff00;
+  --retro-cyan: #00ffff;
+  --retro-pink: #ff66ff;
+  --retro-magenta: #ff00ff;
+  --retro-light-yellow: #ffff99;
+  --retro-light-pink: #ffccff;
+  --retro-light-cyan: #99ffcc;
+  --retro-grey: #cccccc;
+  --retro-gold: #ffcc00;
+  --retro-white: #ffffff;
+  --retro-red: #ff5555;
+
+  /* Win98 / tommi.fun button tokens */
+  --win-btn-bg: #c0c0c0;
+  --win-btn-text: #000000;
+  --win-btn-border: #ffffff;
+  --win-btn-active-bg: #000080;
+  --win-btn-active-text: #ffff00;
+
+  /* tommi.fun TOMMITRON 15" aged putty CRT housing tokens */
+  --putty-hi: #eee8d5;
+  --putty: #d9d2bc;
+  --putty-mid: #c9c1a8;
+  --putty-lo: #b0a88f;
+  --putty-deep: #8a826a;
+  --putty-ink: #4a4435;
+  --tube-bg: #0a0d0b;
+  --led-on: #49ff3a;
+  --led-standby: #ffae00;
+  --led-error: #ff4747;
+
+  /* Period-accurate system font stacks (zero external CDNs) */
+  --font-display: Impact, "Arial Black", sans-serif;
+  --font-ui: Verdana, Tahoma, sans-serif;
+  --font-mono: "Courier New", Courier, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+/* Deep-space 1999 starfield backdrop (pure CSS, zero external assets) */
+body {
+  font-family: var(--font-ui);
+  color: var(--text-main);
+  background-color: var(--bg-space);
+  /* The actual tommi.fun star tile: classic GeoCities-era background
+     (author unknown), via the GeoCities Gallery restoration of
+     NapaValley/1142 — same file and credit as tommi.fun's CREDITS.md. */
+  background-image: url("./retro/myanistarback2.gif");
+  line-height: 1.5;
+  cursor: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M12 1 L14.3 9.7 L23 12 L14.3 14.3 L12 23 L9.7 14.3 L1 12 L9.7 9.7 Z' fill='%23ffff00' stroke='%23000080'/%3E%3C/svg%3E") 12 12, auto;
+}
+
+/* Twinkling star cursor, exactly as tommi.fun: swap to the smaller
+   cyan star twice a second (Chromium supports cursor in keyframes) */
+@media (prefers-reduced-motion: no-preference) {
+  body {
+    animation: star-cursor-twinkle 0.9s steps(1, end) infinite;
+  }
+}
+
+@keyframes star-cursor-twinkle {
+  0%, 100% {
+    cursor: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M12 1 L14.3 9.7 L23 12 L14.3 14.3 L12 23 L9.7 14.3 L1 12 L9.7 9.7 Z' fill='%23ffff00' stroke='%23000080'/%3E%3C/svg%3E") 12 12, auto;
+  }
+  50% {
+    cursor: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M12 4 L13.8 10.2 L20 12 L13.8 13.8 L12 20 L10.2 13.8 L4 12 L10.2 10.2 Z' fill='%2300ffff' stroke='%23000080'/%3E%3C/svg%3E") 12 12, auto;
+  }
+}
+
+button,
+summary,
+a {
+  cursor: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M12 1 L14.3 9.7 L23 12 L14.3 14.3 L12 23 L9.7 14.3 L1 12 L9.7 9.7 Z' fill='%23ff66ff' stroke='%23000080'/%3E%3C/svg%3E") 12 12, pointer;
+}
+
+/* Outer .retro-container frame matching tommi.fun */
+.desk {
+  width: min(920px, calc(100% - 20px));
+  margin: 20px auto;
+  padding: 4px;
+  background-color: var(--bg-container);
+  border: 4px outset var(--border-outer);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+
+/* Top panel + scrolling marquee, as on tommi.fun under its banner */
+.panel-top {
+  background-color: var(--bg-panel);
+  border: 2px inset var(--border-outer);
+  padding: 6px;
+}
+
+.marquee-text {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  color: var(--retro-cyan);
+}
+
+/* Site banner: tommi.fun's frameset-style logo strip, verbatim layout */
+.site-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: linear-gradient(0deg, #000000 87%, #1f00d1 100%);
+  border: 2px inset var(--border-outer);
+  padding: 8px 10px;
+}
+
+.banner-icon {
+  height: 50px;
+  width: auto;
+  flex: 0 0 auto;
+}
+
+.banner-center {
+  text-align: center;
+  min-width: 0;
+}
+
+.banner-tag {
+  font-family: "Comic Sans MS", cursive, sans-serif;
+  color: var(--retro-light-cyan);
+  font-size: clamp(0.7rem, 2.5vw, 0.95rem);
+  letter-spacing: 2px;
+  margin-top: 2px;
+}
+
+@media (max-width: 575px) {
+  .banner-icon {
+    height: 34px;
+  }
+  .site-banner {
+    gap: 8px;
+  }
+  .site-banner .banner-wordmark {
+    font-size: clamp(1.35rem, 7.5vw, 1.9rem);
+    letter-spacing: 2px;
+  }
+}
+
+.banner-wordmark {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 6vw, 3.2rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 3px;
+  white-space: nowrap;
+  color: var(--retro-yellow);
+  text-shadow: 3px 3px 0 #ff00ff;
+}
+
+.banner-fun {
+  color: var(--retro-cyan);
+}
+
+/* Main monitor stage (.col-main inset panel) */
+.monitor-stage {
+  width: 100%;
+  padding: 20px 14px 16px;
+  background-color: var(--bg-main);
+  background-image:
+    radial-gradient(ellipse at 50% 42%, rgba(0, 42, 110, 0.34) 0%, transparent 68%);
+  border: 2px inset var(--border-outer);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Handcrafted TOMMITRON-style aged putty CRT monitor */
+.crt-monitor {
+  width: min(748px, 100%);
+  padding: 16px 20px 18px;
+  border-radius: 20px 20px 14px 14px;
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.018) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse 120% 70% at 50% 0%, rgba(255, 255, 255, 0.35), transparent 60%),
+    linear-gradient(180deg, var(--putty-hi) 0%, var(--putty) 30%, var(--putty-mid) 75%, var(--putty-lo) 100%);
+  border-top: 2px solid #f6f2e4;
+  border-left: 2px solid #ece6d3;
+  border-right: 2px solid var(--putty-deep);
+  border-bottom: 4px solid #756e59;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.72),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.16),
+    0 18px 40px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(204, 204, 204, 0.18);
+  color: var(--putty-ink);
+}
+
+.crt-monitor:fullscreen {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: var(--bg-main);
+  border: none;
+  box-shadow: none;
+}
+
+.crt-monitor:fullscreen .monitor-top-trim {
+  width: min(920px, 95vw);
+  color: var(--retro-light-cyan);
+  text-shadow: none;
+}
+
+.crt-monitor:fullscreen .monitor-bezel {
+  width: min(920px, 95vw);
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #101428;
+  border-color: var(--border-outer);
+}
+
+.crt-monitor:fullscreen .crt-screen-frame {
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: 640 / 400;
+}
+
+.crt-monitor:fullscreen .monitor-chin {
+  width: min(920px, 95vw);
+  background: var(--bg-box);
+  padding: 10px 14px;
+  border: 3px outset var(--border-outer);
+  border-radius: 0;
+}
+
+.crt-monitor:fullscreen .power-group {
+  background: #000022;
+  border-color: #6b7a90;
+}
+
+.crt-monitor:fullscreen .power-label {
+  color: var(--retro-light-cyan);
+  text-shadow: none;
+}
+
+.monitor-top-trim {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 0 4px;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--putty-ink);
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.65),
+    0 -1px 0 rgba(0, 0, 0, 0.14);
+}
+
+/* Recessed putty lip around the CRT glass */
+.monitor-bezel {
+  padding: 14px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, var(--putty-deep) 0%, var(--putty-lo) 45%, var(--putty-hi) 100%);
+  border: 1px solid #756e59;
+  box-shadow:
+    inset 0 4px 10px rgba(0, 0, 0, 0.55),
+    0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+/* CRT glass frame & elliptical curvature */
+.crt-screen-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 640 / 400;
+  background: var(--tube-bg);
+  border-radius: 18px / 14px;
+  overflow: hidden;
+  border: 3px solid #050605;
+  box-shadow:
+    inset 0 0 20px rgba(0, 0, 0, 0.85),
+    0 0 0 2px #141714;
+}
+
+.crt-screen-frame[data-crt="on"] {
+  box-shadow:
+    inset 0 0 24px rgba(0, 0, 0, 0.88),
+    0 0 18px rgba(0, 255, 153, 0.14),
+    0 0 0 2px #141714;
+}
+
+#dos-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #000000;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  outline: none;
+  cursor: default;
+}
+
+#dos-canvas:focus-visible {
+  box-shadow: inset 0 0 0 3px var(--retro-yellow);
+}
+
+/* Toggleable tommi.fun CRT scanlines, RGB aperture grille & curved glass sheen */
+.crt-scanlines,
+.crt-glass {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.crt-scanlines {
+  z-index: 3;
+  opacity: 0;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.16) 0 1px,
+      transparent 1px 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 40, 40, 0.03) 0 1px,
+      rgba(40, 255, 90, 0.03) 1px 2px,
+      rgba(60, 90, 255, 0.03) 2px 3px
+    );
+  transition: opacity 0.18s ease;
+}
+
+.crt-glass {
+  z-index: 4;
+  opacity: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(
+      ellipse 55% 35% at 26% 14%,
+      rgba(255, 255, 255, 0.05),
+      transparent 70%
+    ),
+    linear-gradient(
+      155deg,
+      rgba(255, 255, 255, 0.035) 0%,
+      transparent 34%
+    );
+  box-shadow:
+    inset 0 0 14px 2px rgba(0, 0, 0, 0.52),
+    inset 0 0 64px rgba(0, 255, 153, 0.04);
+  transition: opacity 0.18s ease;
+}
+
+.crt-screen-frame[data-crt="on"] .crt-scanlines,
+.crt-screen-frame[data-crt="on"] .crt-glass {
+  opacity: 1;
+}
+
+/* Screen overlay for idle / loading / exited / error */
+.screen-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: radial-gradient(ellipse at center, rgba(6, 6, 58, 0.9) 0%, rgba(0, 0, 16, 0.96) 72%, #000000 100%);
+}
+
+.screen-overlay[hidden],
+.crt-screen-frame[data-state="running"] .screen-overlay {
+  display: none;
+}
+
+.overlay-card {
+  width: min(460px, 100%);
+  padding: 18px 20px;
+  background: var(--bg-box);
+  border: 4px outset var(--border-outer);
+  box-shadow: 6px 6px 0 #000000;
+  text-align: center;
+  color: var(--retro-white);
+  font-family: var(--font-mono);
+}
+
+.overlay-kicker {
+  margin: 0 0 6px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--text-main);
+}
+
+.overlay-card h2 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 3vw, 1.7rem);
+  font-weight: 400;
+  letter-spacing: 2px;
+  color: var(--retro-yellow);
+  text-shadow: 2px 2px 0 var(--retro-magenta);
+}
+
+.overlay-card p {
+  margin: 0 0 14px;
+  font-size: 0.86rem;
+  color: var(--retro-light-cyan);
+  line-height: 1.48;
+}
+
+.crt-screen-frame[data-state="error"] .overlay-card {
+  border-color: var(--retro-red);
+}
+
+.crt-screen-frame[data-state="error"] .overlay-card h2 {
+  color: var(--retro-red);
+  text-shadow: 2px 2px 0 #330000;
+}
+
+/* Classic Win98 / tommi.fun CTA button */
+.dos-cta-btn {
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 8px 22px;
+  color: var(--win-btn-text);
+  background: var(--win-btn-bg);
+  border: 3px outset var(--win-btn-border);
+  box-shadow: 2px 2px 0 #000000;
+}
+
+.dos-cta-btn:hover:not(:disabled) {
+  background: var(--win-btn-active-bg);
+  color: var(--win-btn-active-text);
+}
+
+.dos-cta-btn:active:not(:disabled) {
+  border-style: inset;
+  transform: translateY(1px);
+}
+
+.dos-cta-btn:disabled {
+  color: #555555;
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.dos-cta-btn:focus-visible {
+  outline: 3px dashed var(--retro-yellow);
+  outline-offset: 3px;
+}
+
+/* Monitor chin: power LED, TOMMI-TUNES-style LCD readout, physical rocker buttons */
+.monitor-chin {
+  margin-top: 14px;
+  padding: 4px 2px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.chin-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1 1 240px;
+}
+
+.power-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--putty-deep);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.16);
+}
+
+.power-led {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #4e473a;
+  border: 1px solid #2b2720;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.65);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.power-led[data-state="idle"] {
+  background: var(--led-standby);
+  box-shadow: 0 0 6px rgba(255, 174, 0, 0.7);
+}
+
+.power-led[data-state="loading"] {
+  background: var(--led-standby);
+  box-shadow: 0 0 8px rgba(255, 174, 0, 0.9);
+  animation: led-pulse 0.85s ease-in-out infinite;
+}
+
+.power-led[data-state="running"] {
+  background: var(--led-on);
+  box-shadow: 0 0 9px rgba(73, 255, 58, 0.95);
+}
+
+.power-led[data-state="exited"] {
+  background: var(--led-standby);
+  box-shadow: 0 0 6px rgba(255, 174, 0, 0.65);
+}
+
+.power-led[data-state="error"] {
+  background: var(--led-error);
+  box-shadow: 0 0 9px rgba(255, 71, 71, 0.95);
+}
+
+@keyframes led-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.power-label {
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--putty-ink);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+/* Dark green LCD strip inspired by tommi.fun's TOMMI-TUNES 98 .jb-lcd */
+.status-readout {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  padding: 4px 9px;
+  background: #031a0b;
+  border: 2px inset #7f7864;
+  border-radius: 3px;
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.75);
+}
+
+.status-text {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #39ff7a;
+  line-height: 1.3;
+}
+
+.focus-indicator {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #99ffcc;
+  line-height: 1.25;
+}
+
+.focus-indicator[data-focused="true"] {
+  color: var(--retro-yellow);
+}
+
+.chin-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+/* Physical TOMMITRON putty rocker buttons on the monitor chin */
+.hw-btn {
+  position: relative;
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #2e2a1f;
+  padding: 6px 11px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #ece6d4 0%, #bfb7a0 100%);
+  border: 1px solid var(--putty-deep);
+  box-shadow:
+    0 2px 0 var(--putty-deep),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.hw-btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, #f5f0e1 0%, #cdc5ae 100%);
+}
+
+.hw-btn:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow:
+    0 1px 0 var(--putty-deep),
+    inset 0 2px 3px rgba(0, 0, 0, 0.22);
+}
+
+.chin-controls .hw-btn[aria-pressed] {
+  padding-left: 20px;
+}
+
+.chin-controls .hw-btn[aria-pressed]::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: #3a3425;
+  border: 1px solid rgba(0, 0, 0, 0.4);
+}
+
+.chin-controls .hw-btn[aria-pressed="true"] {
+  background: linear-gradient(180deg, #cfc8b2 0%, #b4ac94 100%);
+  box-shadow:
+    0 1px 0 var(--putty-deep),
+    inset 0 2px 3px rgba(0, 0, 0, 0.25);
+  color: #1f1c14;
+}
+
+.chin-controls .hw-btn[aria-pressed="true"]::before {
+  background: var(--led-on);
+  box-shadow: 0 0 5px var(--led-on);
+}
+
+.hw-btn-primary {
+  background: linear-gradient(180deg, #e0f0d6 0%, #b4cf9e 100%);
+  color: #12290e;
+}
+
+.hw-btn-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #ebf7e2 0%, #c4dda9 100%);
+}
+
+.hw-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.chin-controls .hw-btn:focus-visible {
+  outline: 2px solid #1a1408;
+  outline-offset: 1px;
+  box-shadow: 0 0 0 3px #1a1408, 0 0 0 6px var(--retro-magenta);
+}
+
+/* Monitor stand */
+.monitor-stand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -2px;
+}
+
+.stand-neck {
+  width: 170px;
+  height: 15px;
+  background: linear-gradient(180deg, var(--putty-deep) 0%, var(--putty-mid) 100%);
+  border-left: 2px solid var(--putty-hi);
+  border-right: 2px solid #6e6753;
+}
+
+.stand-base {
+  width: 286px;
+  height: 14px;
+  border-radius: 6px 6px 3px 3px;
+  background: linear-gradient(180deg, var(--putty) 0%, var(--putty-lo) 100%);
+  border-top: 2px solid var(--putty-hi);
+  border-bottom: 3px solid #6e6753;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.6);
+}
+
+/* Mobile touch controls: hidden on desktop */
+.mobile-controls {
+  display: none;
+  width: min(440px, 100%);
+  margin-top: 16px;
+  padding: 12px 14px;
+  background: var(--bg-panel);
+  border: 4px outset var(--border-outer);
+  box-shadow: 4px 4px 0 #000000;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+@media (pointer: coarse), (max-width: 720px) {
+  .mobile-controls {
+    display: flex;
+  }
+}
+
+.dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 48px);
+  grid-template-rows: repeat(3, 44px);
+  gap: 4px;
+}
+
+.pad-up {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.pad-left {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.pad-down {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+.pad-right {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.pad-btn,
+.action-btn {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--win-btn-text);
+  background: var(--win-btn-bg);
+  border: 3px outset var(--win-btn-border);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.pad-btn:active,
+.action-btn:active,
+.pad-btn.is-active,
+.action-btn.is-active {
+  border-style: inset;
+  background: var(--win-btn-active-bg);
+  color: var(--win-btn-active-text);
+}
+
+.action-pad {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.action-btn {
+  min-width: 56px;
+  height: 40px;
+}
+
+.action-quit {
+  background: #660000;
+  color: var(--retro-white);
+  border-color: var(--border-outer);
+}
+
+.action-quit:active,
+.action-quit.is-active {
+  background: #990000;
+  color: var(--retro-yellow);
+}
+
+/* Retro boxes: Keyboard Controls + About This Build (tommi.fun .retro-box) */
+.desk-notes {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.note-card {
+  padding: 0 14px 14px;
+  background-color: var(--bg-box);
+  color: var(--retro-light-cyan);
+  border: 5px outset var(--border-outer);
+}
+
+.note-card h2 {
+  margin: 0 -14px 12px;
+  padding: 8px 14px;
+  background-color: var(--bg-box-header);
+  background-image: url("./retro/tile-header.png");
+  border-bottom: 2px inset var(--border-outer);
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 400;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--retro-gold);
+}
+
+.note-card p {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  color: var(--retro-light-cyan);
+}
+
+.note-card p:last-child {
+  margin-bottom: 0;
+}
+
+.note-card strong {
+  color: var(--retro-yellow);
+}
+
+.key-list {
+  margin: 0;
+  padding-left: 18px;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  color: var(--retro-white);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #000000;
+  background: var(--win-btn-bg);
+  border: 2px outset var(--win-btn-border);
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  color: var(--retro-cyan);
+  background: var(--bg-main);
+  border: 1px solid #335599;
+  padding: 1px 5px;
+}
+
+/* Collapsible BASIC source-code viewer (tommi.fun .retro-box) */
+.source-section {
+  width: 100%;
+}
+
+.source-viewer {
+  background-color: var(--bg-box);
+  border: 5px outset var(--border-outer);
+  overflow: hidden;
+}
+
+.source-summary {
+  list-style: none;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background-color: var(--bg-box-header);
+  background-image: url("./retro/tile-header.png");
+  border-bottom: 2px inset transparent;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 400;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--retro-gold);
+}
+
+.source-summary:hover {
+  color: var(--retro-yellow);
+}
+
+.source-viewer[open] .source-summary {
+  border-bottom-color: var(--border-outer);
+}
+
+.source-summary::-webkit-details-marker {
+  display: none;
+}
+
+.summary-title::before {
+  content: "[+] ";
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--retro-cyan);
+}
+
+.source-viewer[open] .summary-title::before {
+  content: "[-] ";
+  color: var(--retro-pink);
+}
+
+.summary-meta {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--retro-light-cyan);
+  white-space: nowrap;
+}
+
+.source-body {
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.source-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.source-note {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  color: var(--retro-light-cyan);
+}
+
+.source-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Win98 / tommi.fun button treatment inside retro-box toolbar */
+.source-actions .hw-btn {
+  padding: 4px 12px;
+  border-radius: 0;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--win-btn-bg);
+  color: var(--win-btn-text);
+  border: 2px outset var(--win-btn-border);
+  box-shadow: none;
+}
+
+.source-actions .hw-btn:hover:not(:disabled) {
+  background: var(--win-btn-active-bg);
+  color: var(--win-btn-active-text);
+}
+
+.source-actions .hw-btn:active:not(:disabled) {
+  border-style: inset;
+  transform: none;
+}
+
+.source-actions .hw-btn:focus-visible,
+.pad-btn:focus-visible,
+.action-btn:focus-visible,
+.source-summary:focus-visible {
+  outline: 2px dashed var(--retro-yellow);
+  outline-offset: 2px;
+}
+
+/* Recessed DOS terminal code viewer with high-contrast tommi.fun syntax colors */
+.source-code-wrap {
+  background: #000018;
+  border: 2px inset var(--border-outer);
+  max-height: 420px;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #1f7a55 #000018;
+}
+
+.source-pre {
+  margin: 0;
+  padding: 12px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: #e8f6ff;
+  tab-size: 4;
+}
+
+.source-code {
+  display: block;
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+}
+
+.bas-line {
+  display: block;
+  white-space: pre;
+}
+
+.bas-linenum {
+  color: var(--retro-cyan);
+  font-weight: 700;
+}
+
+.bas-rem {
+  color: #9db4d8;
+  font-style: italic;
+}
+
+.bas-kw {
+  color: var(--retro-yellow);
+  font-weight: 700;
+}
+
+.bas-str {
+  color: var(--retro-pink);
+}
+
+.bas-num {
+  color: var(--text-main);
+}
+
+@media (max-width: 720px) {
+  .desk {
+    width: calc(100% - 12px);
+    margin: 8px auto 18px;
+    padding: 6px;
+  }
+
+  .monitor-stage {
+    padding: 12px 8px 14px;
+  }
+
+  .crt-monitor {
+    padding: 12px 10px 14px;
+  }
+
+  .monitor-bezel {
+    padding: 9px;
+  }
+
+  .monitor-top-trim {
+    font-size: 0.64rem;
+  }
+
+  .desk-notes {
+    grid-template-columns: 1fr;
+  }
+
+  .source-summary {
+    font-size: 1rem;
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .power-led,
+  .crt-scanlines,
+  .crt-glass,
+  .hw-btn,
+  .dos-cta-btn {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* ---- Footer furniture, mirrored from tommi.fun's bottom panel ---- */
+.panel-bottom {
+  background-color: var(--bg-panel);
+  border: 2px inset var(--border-outer);
+  padding: 6px;
+}
+
+.site-footer .footer-inner {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--retro-light-pink);
+  text-align: center;
+  padding: 8px 4px;
+}
+
+.footer-sub {
+  color: var(--retro-grey);
+  font-size: 0.8rem;
+}
+
+.site-footer a {
+  color: var(--retro-yellow);
+}
+
+.site-footer a:visited {
+  color: #ff66cc;
+}
+
+.site-footer a:hover {
+  color: var(--retro-yellow);
+  text-decoration: underline;
+}
+
+/* 88x31 buttons, same construction as tommi.fun */
+.btn88-row {
+  margin-top: 10px;
+}
+
+.btn88 {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  height: 31px;
+  margin: 2px;
+  border: 2px outset #cccccc;
+  font-family: Verdana, Arial, sans-serif;
+  font-size: 8px;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  vertical-align: middle;
+}
+
+.btn88 b {
+  font-size: 9px;
+  letter-spacing: 0.5px;
+}
+
+a.btn88:hover {
+  text-decoration: none;
+  border-style: inset;
+}
+
+.btn88-navy { background: #000080; color: #ffff00; }
+.btn88-black { background: #000000; color: #00ff99; }
+.btn88-silver { background: #c0c0c0; color: #000000; }
+.btn88-white { background: #ffffff; color: #000080; }
+.btn88-purple { background: #330066; color: #ffccff; }
+.btn88-red { background: #660000; color: #ffffff; }
+
+.webring-line {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  color: var(--retro-light-cyan);
+}
+
+.webring-name {
+  color: var(--retro-yellow);
+}
+
+.footer-credit {
+  margin-top: 10px;
+  font-size: 0.72rem;
+  color: var(--retro-grey);
+}
